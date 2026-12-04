@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.velorise.veinfarming.mixin",
+  "compatibilityLevel": "${java_compatibility_level}",
+  "mixins": [
+    "FarmBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

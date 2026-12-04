@@ -1,7 +1,19 @@
 # Gradle
 .gradle/
+**/.gradle/
 build/
+**/build/
+versions/*/build/
+versions/*/run/
+run/
+**/run/
+out/
 bin/
+**/bin/
+
+# Built mod outputs (centralized in ../mods/vein_farming/)
+mods/
+**/mods/
 
 # IDE files
 .idea/
@@ -13,8 +25,7 @@ bin/
 .classpath
 .project
 
-# Minecraft / NeoForge / Fabric run directories
-run/
+# Logs & crash reports
 logs/
 *.log
 *.log.gz
@@ -24,10 +35,8 @@ crash-reports/
 .DS_Store
 Thumbs.db
 
-# Project description files
+# Project description & internal materials
 MODRINTH_DESCRIPTION.md
 CURSEFORGE_DESCRIPTION.md
 curseforge_logo.png
-
-# Materials & Testing Scripts
 mats/

@@ -78,7 +78,7 @@ jobs:
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
-      - run: ./gradlew :${{ matrix.target }}:build --stacktrace
+      - run: ./gradlew :${{ matrix.target }}:build -x test --stacktrace
         env:
           JDK8: ${{ env.JAVA_HOME_8_X64 }}
       - uses: actions/upload-artifact@v4

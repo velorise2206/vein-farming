@@ -22,7 +22,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+//? if <26.4 {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 
@@ -126,9 +128,11 @@ public final class PlatformBridge {
         return BoneMealItem.growCrop(stack, level, pos);
     }
 
+//? if <26.4 {
     public static SoundType getSoundType(BlockState state, Level level, BlockPos pos, Entity entity) {
         return state.getSoundType();
     }
+//?}
 }
 //?} elif fabric {
 //package com.velorise.veinfarming;

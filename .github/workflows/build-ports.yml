@@ -1,4 +1,4 @@
-name: Build Vein Farming (Stonecutter — 17 Ports)
+name: Build Vein Farming (Stonecutter — 18 Ports)
 
 on:
   push:
@@ -47,6 +47,7 @@ jobs:
           - { target: "26.1", java: "25", jdk8: false }
           - { target: "26.2", java: "25", jdk8: false }
           - { target: "26.3", java: "25", jdk8: false }
+          - { target: "26.4", java: "25", jdk8: false }
           # NeoForge
           - { target: "1.21.1-neoforge", java: "21", jdk8: false }
           - { target: "1.21.11-neoforge", java: "21", jdk8: false }

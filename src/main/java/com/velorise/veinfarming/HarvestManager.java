@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -88,7 +87,7 @@ public class HarvestManager {
         float exhaustion = FarmingManager.getFoodExhaustion(player);
 
         int harvestedCount = 0;
-        SoundType lastSoundType = null;
+        BlockSoundCompat.SoundInfo lastSoundType = null;
         BlockState originState = serverLevel.getBlockState(clickedCropPos);
 
         List<ItemStack> allDrops = new ArrayList<>();
@@ -144,7 +143,7 @@ public class HarvestManager {
                             }
 
                             BlockState stalkState = serverLevel.getBlockState(stalkPos);
-                            lastSoundType = PlatformBridge.getSoundType(stalkState, null, null, null);
+                            lastSoundType = BlockSoundCompat.get(stalkState, serverLevel, stalkPos, player);
 
                             List<ItemStack> stalkDrops = new ArrayList<>(Block.getDrops(stalkState, serverLevel, stalkPos, null, player, heldItem));
                             if (stalkDrops.isEmpty()) {
@@ -175,7 +174,7 @@ public class HarvestManager {
             // 2. Fruit Crops & Stems handling (Melon, Pumpkin - strictly protects stems!)
             BlockState curState = serverLevel.getBlockState(pos);
             if (PlantClassifier.isFruitCrop(curState)) {
-                lastSoundType = PlatformBridge.getSoundType(curState, null, null, null);
+                lastSoundType = BlockSoundCompat.get(curState, serverLevel, pos, player);
                 List<ItemStack> fruitDrops = new ArrayList<>(Block.getDrops(curState, serverLevel, pos, null, player, heldItem));
                 if (collectAtTarget || harvestToInventory) {
                     allDrops.addAll(fruitDrops);
@@ -197,7 +196,7 @@ public class HarvestManager {
 
             // 2b. Chorus Plant & Flower handling
             if (PlantClassifier.isChorus(curState)) {
-                lastSoundType = PlatformBridge.getSoundType(curState, null, null, null);
+                lastSoundType = BlockSoundCompat.get(curState, serverLevel, pos, player);
                 List<ItemStack> chorusDrops = new ArrayList<>(Block.getDrops(curState, serverLevel, pos, null, player, heldItem));
 
                 boolean isRootOnEndStone = serverLevel.getBlockState(pos.below()).is(Blocks.END_STONE);
@@ -300,7 +299,7 @@ public class HarvestManager {
             }
 
             Block cropBlock = cropState.getBlock();
-            lastSoundType = PlatformBridge.getSoundType(cropState, null, null, null);
+            lastSoundType = BlockSoundCompat.get(cropState, serverLevel, cropPos, player);
 
             // Cave Vines (Glow Berries)
             if (cropBlock instanceof CaveVines || cropState.is(Blocks.CAVE_VINES) || cropState.is(Blocks.CAVE_VINES_PLANT)) {
@@ -424,12 +423,12 @@ public class HarvestManager {
 
             boolean audioCascade = FarmingConfig.SATISFYING_AUDIO_CASCADE.get();
             int soundInterval = audioCascade ? 2 : 4;
-            if (harvestedCount % soundInterval == 0 && lastSoundType != null) {
+            if (harvestedCount % soundInterval == 0 && lastSoundType != null && lastSoundType.breakSound() != null) {
                 float pitch = audioCascade
                         ? (0.75F + Math.min(0.55F, (harvestedCount / (float) Math.max(1, sorted.size())) * 0.55F))
-                        : (lastSoundType.getPitch() * 0.8F);
-                serverLevel.playSound(null, cropPos, lastSoundType.getBreakSound(), SoundSource.BLOCKS,
-                        (lastSoundType.getVolume() + 1.0F) / 2.0F, pitch);
+                        : (lastSoundType.pitch() * 0.8F);
+                serverLevel.playSound(null, cropPos, lastSoundType.breakSound(), SoundSource.BLOCKS,
+                        (lastSoundType.volume() + 1.0F) / 2.0F, pitch);
             }
 
             if (audioCascade) {
@@ -468,13 +467,15 @@ public class HarvestManager {
 
             if (FarmingConfig.SATISFYING_AUDIO_CASCADE.get()) {
                 serverLevel.playSound(null, clickedCropPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.45F, 1.25F);
-            } else if (lastSoundType != null) {
-                serverLevel.playSound(null, clickedCropPos, lastSoundType.getBreakSound(), SoundSource.BLOCKS,
-                        (lastSoundType.getVolume() + 1.0F) / 2.0F, lastSoundType.getPitch() * 0.8F);
+            } else if (lastSoundType != null && lastSoundType.breakSound() != null) {
+                serverLevel.playSound(null, clickedCropPos, lastSoundType.breakSound(), SoundSource.BLOCKS,
+                        (lastSoundType.volume() + 1.0F) / 2.0F, lastSoundType.pitch() * 0.8F);
             } else if (originState != null) {
-                SoundType st = PlatformBridge.getSoundType(originState, null, null, null);
-                serverLevel.playSound(null, clickedCropPos, st.getBreakSound(), SoundSource.BLOCKS,
-                        (st.getVolume() + 1.0F) / 2.0F, st.getPitch() * 0.8F);
+                BlockSoundCompat.SoundInfo st = BlockSoundCompat.get(originState, serverLevel, clickedCropPos, player);
+                if (st.breakSound() != null) {
+                    serverLevel.playSound(null, clickedCropPos, st.breakSound(), SoundSource.BLOCKS,
+                            (st.volume() + 1.0F) / 2.0F, st.pitch() * 0.8F);
+                }
             }
             player.swing(hand, player.getItemInHand(hand).getInteractAnimation(), true);
             if (FTBUltimineCompat.isFTBUltimineLoaded() && FTBUltimineCompat.isUltimineActive(player)) {
@@ -551,7 +552,7 @@ public class HarvestManager {
 
         int destroyedCount = 0;
         List<ItemStack> allDrops = new ArrayList<>();
-        SoundType lastSoundType = null;
+        BlockSoundCompat.SoundInfo lastSoundType = null;
         boolean startedWithTool = !heldItem.isEmpty() && heldItem.isDamageableItem();
 
         for (BlockPos pos : sorted) {
@@ -576,7 +577,7 @@ public class HarvestManager {
                 continue;
             }
 
-            lastSoundType = PlatformBridge.getSoundType(state, null, null, null);
+            lastSoundType = BlockSoundCompat.get(state, serverLevel, pos, player);
 
             if (gatherDrops) {
                 List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, serverLevel, pos, null, player, heldItem));
@@ -635,9 +636,9 @@ public class HarvestManager {
 
             if (FarmingConfig.SATISFYING_AUDIO_CASCADE.get()) {
                 serverLevel.playSound(null, clickedPos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.45F, 1.25F);
-            } else if (lastSoundType != null) {
-                serverLevel.playSound(null, clickedPos, lastSoundType.getBreakSound(), SoundSource.BLOCKS,
-                        (lastSoundType.getVolume() + 1.0F) / 2.0F, lastSoundType.getPitch() * 0.8F);
+            } else if (lastSoundType != null && lastSoundType.breakSound() != null) {
+                serverLevel.playSound(null, clickedPos, lastSoundType.breakSound(), SoundSource.BLOCKS,
+                        (lastSoundType.volume() + 1.0F) / 2.0F, lastSoundType.pitch() * 0.8F);
             }
 
             player.swing(hand, player.getItemInHand(hand).getInteractAnimation(), true);

@@ -8,7 +8,7 @@ val packFormat = when (mcVer) {
 	"1.21.11" -> "61"
 	else -> "84"
 }
-val neoforgeIconKey = if (mcVer in setOf("26.2", "26.3")) "iconFile" else "logoFile"
+val neoforgeIconKey = if (mcVer in setOf("26.2", "26.3", "26.4") || mcVer.startsWith("26.4-")) "iconFile" else "logoFile"
 
 val resourceProps = mapOf(
 	"mod_id" to project.property("mod_id").toString(),

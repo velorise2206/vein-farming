@@ -358,6 +358,12 @@ public class FarmingConfigScreen extends Screen {
     }
 
     @Override
+    //? if >=26.4 {
+    //public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+    //    super.extractRenderState(guiGraphics);
+    //    guiGraphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
+    //}
+    //?} else {
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         //? if <1.21.1 {
         //this.renderBackground(guiGraphics);
@@ -365,6 +371,7 @@ public class FarmingConfigScreen extends Screen {
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
     }
+    //?}
 
     // =========================================================================
     // Inner Scrollable List
@@ -411,7 +418,14 @@ public class FarmingConfigScreen extends Screen {
                 return Collections.singletonList(this.widget);
             }
 
-            //? if >=1.21.11 {
+            //? if >=26.4 {
+            //@Override
+            //public void extractContent(GuiGraphicsExtractor guiGraphics, boolean isHovered) {
+            //    this.widget.setX(this.getContentX());
+            //    this.widget.setY(this.getContentY() + 2);
+            //    this.widget.extractRenderState(guiGraphics);
+            //}
+            //?} elif >=1.21.11 {
             @Override
             public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovered, float partialTick) {
                 this.widget.setX(this.getContentX());

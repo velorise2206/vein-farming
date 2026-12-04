@@ -1,7 +1,7 @@
 plugins {
 	id("dev.kikugie.stonecutter")
-	id("net.fabricmc.fabric-loom") version "1.18-SNAPSHOT" apply false
-	id("net.fabricmc.fabric-loom-remap") version "1.18-SNAPSHOT" apply false
+	id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT" apply false
+	id("net.fabricmc.fabric-loom-remap") version "1.19-SNAPSHOT" apply false
 	id("net.neoforged.moddev") version "2.0.148" apply false
 	id("net.neoforged.moddev.legacyforge") version "2.0.148" apply false
 	id("net.minecraftforge.gradle") version "7.0.40" apply false
@@ -84,6 +84,16 @@ stonecutter parameters {
 			replacements.regex(current.parsed < renamedIn) {
 				replace(pattern, older, "(?!)", "never")
 			}
+		}
+	}
+
+	// One-way API renames from 26.3 -> 26.4+
+	val since264 = listOf(
+		"\\bLevelRenderContext\\b" to "LevelSubmitContext",
+	)
+	for ((pattern, newer) in since264) {
+		replacements.regex(current.parsed >= "26.4") {
+			replace(pattern, newer, "(?!)", "never")
 		}
 	}
 

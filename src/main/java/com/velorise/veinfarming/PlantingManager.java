@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
@@ -168,7 +167,7 @@ public class PlantingManager {
         }
 
         int plantedCount = 0;
-        SoundType cropSound = null;
+        BlockSoundCompat.SoundInfo cropSound = null;
 
         for (BlockPos soilPos : sorted) {
             if (plantedCount >= effectiveMaxLimit) {
@@ -231,15 +230,15 @@ public class PlantingManager {
                         }
                         level.gameEvent(player, GameEvent.BLOCK_PLACE, above);
 
-                        cropSound = PlatformBridge.getSoundType(placeState, null, null, null);
+                        cropSound = BlockSoundCompat.get(placeState, level, above, player);
                         boolean audioCascade = FarmingConfig.SATISFYING_AUDIO_CASCADE.get();
                         int soundInterval = audioCascade ? 2 : 4;
-                        if (plantedCount % soundInterval == 0) {
+                        if (plantedCount % soundInterval == 0 && cropSound.placeSound() != null) {
                             float pitch = audioCascade 
                                     ? (0.8F + Math.min(0.45F, (plantedCount / 32.0F) * 0.45F))
-                                    : (cropSound.getPitch() * 0.8F);
-                            level.playSound(null, above, cropSound.getPlaceSound(), SoundSource.BLOCKS,
-                                    (cropSound.getVolume() + 1.0F) / 2.0F, pitch);
+                                    : (cropSound.pitch() * 0.8F);
+                            level.playSound(null, above, cropSound.placeSound(), SoundSource.BLOCKS,
+                                    (cropSound.volume() + 1.0F) / 2.0F, pitch);
                         }
 
                         if (audioCascade && level instanceof ServerLevel sl) {
@@ -259,9 +258,9 @@ public class PlantingManager {
         }
 
         if (plantedCount > 0) {
-            if (cropSound != null) {
-                level.playSound(null, startSoilPos.above(), cropSound.getPlaceSound(), SoundSource.BLOCKS,
-                        (cropSound.getVolume() + 1.0F) / 2.0F, cropSound.getPitch() * 0.8F);
+            if (cropSound != null && cropSound.placeSound() != null) {
+                level.playSound(null, startSoilPos.above(), cropSound.placeSound(), SoundSource.BLOCKS,
+                        (cropSound.volume() + 1.0F) / 2.0F, cropSound.pitch() * 0.8F);
             }
             player.swing(hand, player.getItemInHand(hand).getInteractAnimation(), true);
             if (FTBUltimineCompat.isFTBUltimineLoaded() && FTBUltimineCompat.isUltimineActive(player)) {
@@ -357,15 +356,15 @@ public class PlantingManager {
             level.setBlock(podPos, placeState, 3);
             level.gameEvent(player, GameEvent.BLOCK_PLACE, podPos);
 
-            SoundType cropSound = PlatformBridge.getSoundType(placeState, null, null, null);
+            BlockSoundCompat.SoundInfo cropSound = BlockSoundCompat.get(placeState, level, podPos, player);
             boolean audioCascade = FarmingConfig.SATISFYING_AUDIO_CASCADE.get();
             int soundInterval = audioCascade ? 2 : 4;
-            if (plantedCount % soundInterval == 0) {
+            if (plantedCount % soundInterval == 0 && cropSound.placeSound() != null) {
                 float pitch = audioCascade 
                         ? (0.8F + Math.min(0.45F, (plantedCount / 32.0F) * 0.45F))
-                        : (cropSound.getPitch() * 0.8F);
-                level.playSound(null, podPos, cropSound.getPlaceSound(), SoundSource.BLOCKS,
-                        (cropSound.getVolume() + 1.0F) / 2.0F, pitch);
+                        : (cropSound.pitch() * 0.8F);
+                level.playSound(null, podPos, cropSound.placeSound(), SoundSource.BLOCKS,
+                        (cropSound.volume() + 1.0F) / 2.0F, pitch);
             }
 
             if (audioCascade && level instanceof ServerLevel sl) {

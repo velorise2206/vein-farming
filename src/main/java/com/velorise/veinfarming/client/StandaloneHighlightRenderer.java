@@ -4047,10 +4047,15 @@ public class StandaloneHighlightRenderer {
 //                        PoseStack.Pose blockPose = localStack.last();
 //                        blockRenderer.tesselateBlock(
 //                                (x, y, z, quad, instance) -> {
+//                                    //? if >=26.4 {
+//                                    //int color = instance.getColor();
+//                                    //instance.setColor(ARGB.color(alphaInt, ARGB.red(color), ARGB.green(color), ARGB.blue(color)));
+//                                    //?} else {
 //                                    for (int v = 0; v < 4; v++) {
 //                                        int color = instance.getColor(v);
 //                                        instance.setColor(v, ARGB.color(alphaInt, ARGB.red(color), ARGB.green(color), ARGB.blue(color)));
 //                                    }
+//                                    //?}
 //                                    blockBuffer.putBakedQuad(blockPose, quad, instance);
 //                                },
 //                                0, 0, 0,
@@ -7290,10 +7295,15 @@ public class StandaloneHighlightRenderer {
 //                        PoseStack.Pose blockPose = localStack.last();
 //                        blockRenderer.tesselateBlock(
 //                                (x, y, z, quad, instance) -> {
+//                                    //? if >=26.4 {
+//                                    //int color = instance.getColor();
+//                                    //instance.setColor(ARGB.color(alphaInt, ARGB.red(color), ARGB.green(color), ARGB.blue(color)));
+//                                    //?} else {
 //                                    for (int v = 0; v < 4; v++) {
 //                                        int color = instance.getColor(v);
 //                                        instance.setColor(v, ARGB.color(alphaInt, ARGB.red(color), ARGB.green(color), ARGB.blue(color)));
 //                                    }
+//                                    //?}
 //                                    blockBuffer.putBakedQuad(blockPose, quad, instance);
 //                                },
 //                                0, 0, 0,

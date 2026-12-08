@@ -4,7 +4,7 @@ param(
     [switch]$SkipTests,
     [string[]]$Targets = @(
         '1.20.1', '1.21.1', '1.21.11', '26.1', '26.2', '26.3', '26.4',
-        '1.21.1-neoforge', '1.21.11-neoforge', '26.1-neoforge', '26.2-neoforge', '26.3-neoforge',
+        '1.21.1-neoforge', '1.21.11-neoforge', '26.1-neoforge', '26.2-neoforge', '26.3-neoforge', '26.4-neoforge',
         '1.20.1-forge', '1.21.1-forge', '1.21.11-forge', '26.1-forge', '26.2-forge', '26.3-forge'
     )
 )

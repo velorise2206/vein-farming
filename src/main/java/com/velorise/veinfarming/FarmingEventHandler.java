@@ -325,38 +325,7 @@ public class FarmingEventHandler {
     }
 
     public static boolean isVeinActive(Player player) {
-        if (player == null) {
-            return false;
-        }
-        if (LiteMinerCompat.isLiteMinerLoaded()) {
-            if (player instanceof ServerPlayer sp) {
-                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-                    return true;
-                }
-            } else {
-                if (LiteMinerCompat.isLiteMinerClientActive()) {
-                    return true;
-                }
-            }
-        }
-        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-            if (player instanceof ServerPlayer sp) {
-                if (FTBUltimineCompat.isUltimineActive(sp)) {
-                    return true;
-                }
-            } else {
-                if (FTBUltimineCompat.isUltimineClientActive()) {
-                    return true;
-                }
-            }
-        }
-        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-                return true;
-            }
-            return player.isShiftKeyDown();
-        }
-        return false;
+        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
     }
 }
 //?} elif fabric {
@@ -688,38 +657,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?} elif neoforge && >=26.3 {
@@ -1132,38 +1070,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?} elif neoforge && >=26.1 {
@@ -1580,38 +1487,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?} elif neoforge {
@@ -2027,38 +1903,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?} elif forge && >=26.3 {
@@ -2465,38 +2310,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?} elif forge && >=1.21.11 {
@@ -2906,38 +2720,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?} elif forge && >=1.21.1 {
@@ -3352,38 +3135,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?} else {
@@ -3800,38 +3552,7 @@ public class FarmingEventHandler {
 //    }
 //
 //    public static boolean isVeinActive(Player player) {
-//        if (player == null) {
-//            return false;
-//        }
-//        if (LiteMinerCompat.isLiteMinerLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (LiteMinerCompat.isLiteMinerActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (LiteMinerCompat.isLiteMinerClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (player instanceof ServerPlayer sp) {
-//                if (FTBUltimineCompat.isUltimineActive(sp)) {
-//                    return true;
-//                }
-//            } else {
-//                if (FTBUltimineCompat.isUltimineClientActive()) {
-//                    return true;
-//                }
-//            }
-//        }
-//        if (!LiteMinerCompat.isLiteMinerLoaded() && !FTBUltimineCompat.isFTBUltimineLoaded()) {
-//            if (ACTIVE_KEYS.getOrDefault(player.getUUID(), false)) {
-//                return true;
-//            }
-//            return player.isShiftKeyDown();
-//        }
-//        return false;
+//        return ExternalVeinCompat.isVeinActive(player, ACTIVE_KEYS);
 //    }
 //}
 //?}

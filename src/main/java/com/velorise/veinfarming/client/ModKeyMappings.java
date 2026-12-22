@@ -59,7 +59,7 @@ public final class ModKeyMappings {
         smartPlantEnabled = enabled;
     }
 
-    private static boolean isKeyPhysicallyDown(Minecraft mc, KeyMapping mapping) {
+    public static boolean isKeyPhysicallyDown(Minecraft mc, KeyMapping mapping) {
         if (mapping == null || mapping.isUnbound()) {
             return false;
         }
@@ -93,6 +93,10 @@ public final class ModKeyMappings {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.gui.screen() != null) {
             return false;
+        }
+        ExternalVeinKeyClient.logCompatStatusOnce(mc);
+        if (ExternalVeinKeyClient.hasBoundExternalKeybind(mc)) {
+            return ExternalVeinKeyClient.isExternalKeyActive(mc);
         }
         if (!KEY_ACTIVATE.isUnbound()) {
             return isKeyPhysicallyDown(mc, KEY_ACTIVATE);

@@ -136,19 +136,7 @@ public class StandaloneHighlightRenderer {
     }
 
     public static boolean isClientVeinActive(Player player) {
-        if (player == null) return false;
-        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-            return true;
-        }
-        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-            return true;
-        }
-        if (!liteLoaded && !ftbLoaded) {
-            return ModKeyMappings.isKeyActive();
-        }
-        return false;
+        return ExternalVeinKeyClient.isClientVeinActive(player);
     }
 
     public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -253,7 +241,7 @@ public class StandaloneHighlightRenderer {
         }
         final BlockPos targetHoePos = initialHoePos;
 
-        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
         boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 
         if (isCompanionLoaded && !farmingAction) {
@@ -948,19 +936,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -1077,7 +1053,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //
 //        // When a companion mod is loaded, we ONLY override agricultural actions (planting, saplings, crops, tilling, harvest).
@@ -1823,19 +1799,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -1952,7 +1916,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //
 //        // When a companion mod is loaded, we ONLY override agricultural actions (planting, saplings, crops, tilling, harvest).
@@ -2645,19 +2609,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -2774,7 +2726,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //
 //        // When a companion mod is loaded, we ONLY override agricultural actions (planting, saplings, crops, tilling, harvest).
@@ -3490,19 +3442,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -3607,7 +3547,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //        if (isCompanionLoaded && !farmingAction) {
 //            clearCache();
@@ -4292,19 +4232,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -4409,7 +4337,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //        if (isCompanionLoaded && !farmingAction) {
 //            clearCache();
@@ -5088,19 +5016,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -5205,7 +5121,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //        if (isCompanionLoaded && !farmingAction) {
 //            clearCache();
@@ -5914,19 +5830,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -6047,7 +5951,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //
 //        // When a companion mod is loaded, we ONLY override agricultural actions (planting, saplings, crops, tilling, harvest).
@@ -6738,19 +6642,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -6855,7 +6747,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //        if (isCompanionLoaded && !farmingAction) {
 //            clearCache();
@@ -7534,19 +7426,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -7651,7 +7531,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //        if (isCompanionLoaded && !farmingAction) {
 //            clearCache();
@@ -8324,19 +8204,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -8441,7 +8309,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //        if (isCompanionLoaded && !farmingAction) {
 //            clearCache();
@@ -9149,19 +9017,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -9282,7 +9138,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //
 //        // When a companion mod is loaded, we ONLY override agricultural actions (planting, saplings, crops, tilling, harvest).
@@ -9980,19 +9836,7 @@ public class StandaloneHighlightRenderer {
 //    }
 //
 //    public static boolean isClientVeinActive(Player player) {
-//        if (player == null) return false;
-//        boolean liteLoaded = LiteMinerCompat.isLiteMinerLoaded();
-//        boolean ftbLoaded = FTBUltimineCompat.isFTBUltimineLoaded();
-//        if (liteLoaded && LiteMinerCompat.isLiteMinerClientActive()) {
-//            return true;
-//        }
-//        if (ftbLoaded && FTBUltimineCompat.isUltimineClientActive()) {
-//            return true;
-//        }
-//        if (!liteLoaded && !ftbLoaded) {
-//            return ModKeyMappings.isKeyActive();
-//        }
-//        return false;
+//        return ExternalVeinKeyClient.isClientVeinActive(player);
 //    }
 //
 //    public static boolean isFarmingAction(Level level, Player player, BlockPos clickedPos, BlockState clickedState, ItemStack heldItem, ItemStack offItem) {
@@ -10113,7 +9957,7 @@ public class StandaloneHighlightRenderer {
 //        }
 //        final BlockPos targetHoePos = initialHoePos;
 //
-//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded();
+//        boolean isCompanionLoaded = LiteMinerCompat.isLiteMinerLoaded() || FTBUltimineCompat.isFTBUltimineLoaded() || ExternalVeinCompat.isAnyExternalKeybindModLoaded();
 //        boolean farmingAction = isFarmingAction(level, player, clickedPos, clickedState, heldItem, offItem);
 //
 //        // When a companion mod is loaded, we ONLY override agricultural actions (planting, saplings, crops, tilling, harvest).

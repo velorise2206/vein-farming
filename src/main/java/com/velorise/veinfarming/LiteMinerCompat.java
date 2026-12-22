@@ -11,17 +11,20 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 public class LiteMinerCompat {
     public static final String LITEMINER_MODID = "liteminer";
 
     private static Boolean modLoaded = null;
     private static boolean serverReflInit = false;
+    private static boolean serverBridgeReady = false;
     private static Field instanceField;
     private static Method getPlayerStateMethod;
     private static Method getKeymappingStateMethod;
     private static Method getShapeMethod;
     private static Field walkersField;
+    private static Method shapesByIndexMethod;
     private static Field configField;
     private static Field blockBreakLimitField;
     private static Method blockBreakLimitGetMethod;
@@ -33,6 +36,7 @@ public class LiteMinerCompat {
     private static Method foodExhaustionGetMethod;
 
     private static boolean clientReflInit = false;
+    private static boolean clientBridgeReady = false;
     private static Method isVeinMiningMethod;
     private static Field clientKeyField;
     private static Field selectedBlocksField;
@@ -44,40 +48,87 @@ public class LiteMinerCompat {
         return modLoaded;
     }
 
+    public static boolean isServerBridgeReady() {
+        if (!isLiteMinerLoaded()) {
+            return false;
+        }
+        initServerReflection();
+        return serverBridgeReady;
+    }
+
+    public static boolean isClientBridgeReady() {
+        if (!isLiteMinerLoaded()) {
+            return false;
+        }
+        initClientReflection();
+        return clientBridgeReady;
+    }
+
     private static synchronized void initServerReflection() {
         if (serverReflInit) return;
         serverReflInit = true;
+
+        Class<?> liteminerClass = null;
         try {
-            Class<?> liteminerClass = Class.forName("com.iamkaf.liteminer.Liteminer");
+            liteminerClass = Class.forName("com.iamkaf.liteminer.Liteminer");
+        } catch (Throwable t) {
+            VeinFarmingMod.LOGGER.warn("Vein Farming: LiteMiner detected but Liteminer class could not be loaded; falling back to default keybind/Sneak.", t);
+            return;
+        }
+
+        try {
             instanceField = liteminerClass.getField("instance");
+            getPlayerStateMethod = liteminerClass.getMethod("getPlayerState", ServerPlayer.class);
+        } catch (Throwable t) {
+            VeinFarmingMod.LOGGER.warn("Vein Farming: LiteMiner server state reflection failed; falling back to default keybind/Sneak.", t);
+        }
+
+        // Shape walkers: legacy Liteminer.WALKERS OR LiteMiner 4.10+ LiteminerShapes.byIndex(int)
+        try {
             walkersField = liteminerClass.getField("WALKERS");
-            configField = liteminerClass.getField("CONFIG");
-
-            Object instance = instanceField.get(null);
-            if (instance != null) {
-                getPlayerStateMethod = instance.getClass().getMethod("getPlayerState", ServerPlayer.class);
+        } catch (Throwable ignored) {
+            try {
+                Class<?> shapesClass = Class.forName("com.iamkaf.liteminer.api.shape.LiteminerShapes");
+                shapesByIndexMethod = shapesClass.getMethod("byIndex", int.class);
+            } catch (Throwable t) {
+                VeinFarmingMod.LOGGER.debug("LiteMiner shape walker reflection note", t);
             }
+        }
 
+        // Config fields (isolated so walker API changes never break config sync)
+        try {
+            configField = liteminerClass.getField("CONFIG");
             Object config = configField.get(null);
             if (config != null) {
-                blockBreakLimitField = config.getClass().getField("blockBreakLimit");
-                Object limitObj = blockBreakLimitField.get(config);
-                if (limitObj != null) blockBreakLimitGetMethod = limitObj.getClass().getMethod("get");
+                try {
+                    blockBreakLimitField = config.getClass().getField("blockBreakLimit");
+                    Object limitObj = blockBreakLimitField.get(config);
+                    if (limitObj != null) blockBreakLimitGetMethod = limitObj.getClass().getMethod("get");
+                } catch (Throwable ignored) {}
 
-                preventToolBreakingField = config.getClass().getField("preventToolBreaking");
-                Object ptbObj = preventToolBreakingField.get(config);
-                if (ptbObj != null) preventToolBreakingGetMethod = ptbObj.getClass().getMethod("get");
+                try {
+                    preventToolBreakingField = config.getClass().getField("preventToolBreaking");
+                    Object ptbObj = preventToolBreakingField.get(config);
+                    if (ptbObj != null) preventToolBreakingGetMethod = ptbObj.getClass().getMethod("get");
+                } catch (Throwable ignored) {}
 
-                foodExhaustionEnabledField = config.getClass().getField("foodExhaustionEnabled");
-                Object feeObj = foodExhaustionEnabledField.get(config);
-                if (feeObj != null) foodExhaustionEnabledGetMethod = feeObj.getClass().getMethod("get");
+                try {
+                    foodExhaustionEnabledField = config.getClass().getField("foodExhaustionEnabled");
+                    Object feeObj = foodExhaustionEnabledField.get(config);
+                    if (feeObj != null) foodExhaustionEnabledGetMethod = feeObj.getClass().getMethod("get");
+                } catch (Throwable ignored) {}
 
-                foodExhaustionField = config.getClass().getField("foodExhaustion");
-                Object feObj = foodExhaustionField.get(config);
-                if (feObj != null) foodExhaustionGetMethod = feObj.getClass().getMethod("get");
+                try {
+                    foodExhaustionField = config.getClass().getField("foodExhaustion");
+                    Object feObj = foodExhaustionField.get(config);
+                    if (feObj != null) foodExhaustionGetMethod = feObj.getClass().getMethod("get");
+                } catch (Throwable ignored) {}
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            VeinFarmingMod.LOGGER.debug("LiteMiner config reflection note", t);
         }
+
+        serverBridgeReady = instanceField != null && getPlayerStateMethod != null;
     }
 
     private static synchronized void initClientReflection() {
@@ -85,32 +136,34 @@ public class LiteMinerCompat {
         clientReflInit = true;
         try {
             Class<?> clientClass = Class.forName("com.iamkaf.liteminer.LiteminerClient");
-            isVeinMiningMethod = clientClass.getMethod("isVeinMining");
-            clientKeyField = clientClass.getField("KEY_MAPPING");
-            selectedBlocksField = clientClass.getField("selectedBlocks");
-        } catch (Throwable ignored) {
+            try {
+                isVeinMiningMethod = clientClass.getMethod("isVeinMining");
+            } catch (Throwable ignored) {}
+            try {
+                clientKeyField = clientClass.getField("KEY_MAPPING");
+            } catch (Throwable ignored) {}
+            try {
+                selectedBlocksField = clientClass.getField("selectedBlocks");
+            } catch (Throwable ignored) {}
+        } catch (Throwable t) {
+            VeinFarmingMod.LOGGER.warn("Vein Farming: LiteMiner client reflection failed; falling back to default keybind/Sneak.", t);
         }
+        clientBridgeReady = isVeinMiningMethod != null || clientKeyField != null;
     }
 
     public static boolean isLiteMinerActive(ServerPlayer player) {
-        if (!isLiteMinerLoaded() || player == null) {
+        if (!isServerBridgeReady() || player == null) {
             return false;
         }
-        initServerReflection();
         try {
-            if (instanceField != null) {
-                Object instance = instanceField.get(null);
-                if (instance != null) {
-                    if (getPlayerStateMethod == null) {
-                        getPlayerStateMethod = instance.getClass().getMethod("getPlayerState", ServerPlayer.class);
+            Object instance = instanceField.get(null);
+            if (instance != null) {
+                Object state = getPlayerStateMethod.invoke(instance, player);
+                if (state != null) {
+                    if (getKeymappingStateMethod == null) {
+                        getKeymappingStateMethod = state.getClass().getMethod("getKeymappingState");
                     }
-                    Object state = getPlayerStateMethod.invoke(instance, player);
-                    if (state != null) {
-                        if (getKeymappingStateMethod == null) {
-                            getKeymappingStateMethod = state.getClass().getMethod("getKeymappingState");
-                        }
-                        return (boolean) getKeymappingStateMethod.invoke(state);
-                    }
+                    return (boolean) getKeymappingStateMethod.invoke(state);
                 }
             }
         } catch (Throwable ignored) {
@@ -119,10 +172,9 @@ public class LiteMinerCompat {
     }
 
     public static boolean isLiteMinerClientActive() {
-        if (!isLiteMinerLoaded()) {
+        if (!isClientBridgeReady()) {
             return false;
         }
-        initClientReflection();
         try {
             if (isVeinMiningMethod != null && (boolean) isVeinMiningMethod.invoke(null)) {
                 return true;
@@ -137,10 +189,9 @@ public class LiteMinerCompat {
     }
 
     public static Collection<BlockPos> getClientSelectedBlocks(Level level, Player player, BlockPos targetPos) {
-        if (!isLiteMinerLoaded()) {
+        if (!isClientBridgeReady()) {
             return Collections.emptyList();
         }
-        initClientReflection();
         try {
             if (selectedBlocksField != null) {
                 Collection<?> set = (Collection<?>) selectedBlocksField.get(null);
@@ -158,35 +209,41 @@ public class LiteMinerCompat {
     }
 
     public static Collection<BlockPos> getSelectedBlocks(ServerPlayer player, BlockPos targetPos) {
-        if (!isLiteMinerLoaded() || player == null || targetPos == null) {
+        if (!isServerBridgeReady() || player == null || targetPos == null) {
             return Collections.emptyList();
         }
-        initServerReflection();
         try {
-            if (instanceField != null && walkersField != null) {
-                Object instance = instanceField.get(null);
-                if (instance != null) {
-                    if (getPlayerStateMethod == null) {
-                        getPlayerStateMethod = instance.getClass().getMethod("getPlayerState", ServerPlayer.class);
+            Object instance = instanceField.get(null);
+            if (instance != null) {
+                Object state = getPlayerStateMethod.invoke(instance, player);
+                if (state != null) {
+                    if (getShapeMethod == null) {
+                        getShapeMethod = state.getClass().getMethod("getShape");
                     }
-                    Object state = getPlayerStateMethod.invoke(instance, player);
-                    if (state != null) {
-                        if (getShapeMethod == null) {
-                            getShapeMethod = state.getClass().getMethod("getShape");
-                        }
-                        int shapeIndex = (int) getShapeMethod.invoke(state);
+                    int shapeIndex = (int) getShapeMethod.invoke(state);
+                    Object walkerTarget = null;
+
+                    if (walkersField != null) {
                         List<?> walkers = (List<?>) walkersField.get(null);
                         if (walkers != null && shapeIndex >= 0 && shapeIndex < walkers.size()) {
-                            Object walker = walkers.get(shapeIndex);
-                            Method walkMethod = walker.getClass().getMethod("walk", Level.class, Player.class, BlockPos.class);
-                            Object walked = walkMethod.invoke(walker, player.level(), player, targetPos);
-                            if (walked instanceof Collection<?> col) {
-                                List<BlockPos> list = new ArrayList<>(col.size());
-                                for (Object o : col) {
-                                    if (o instanceof BlockPos bp) list.add(bp);
-                                }
-                                return list;
+                            walkerTarget = walkers.get(shapeIndex);
+                        }
+                    } else if (shapesByIndexMethod != null) {
+                        Object opt = shapesByIndexMethod.invoke(null, shapeIndex);
+                        if (opt instanceof Optional<?> optional && optional.isPresent()) {
+                            walkerTarget = optional.get();
+                        }
+                    }
+
+                    if (walkerTarget != null) {
+                        Method walkMethod = walkerTarget.getClass().getMethod("walk", Level.class, Player.class, BlockPos.class);
+                        Object walked = walkMethod.invoke(walkerTarget, player.level(), player, targetPos);
+                        if (walked instanceof Collection<?> col) {
+                            List<BlockPos> list = new ArrayList<>(col.size());
+                            for (Object o : col) {
+                                if (o instanceof BlockPos bp) list.add(bp);
                             }
+                            return list;
                         }
                     }
                 }
@@ -249,5 +306,17 @@ public class LiteMinerCompat {
             }
         }
         return FarmingConfig.EXHAUSTION_PER_BLOCK.get().floatValue();
+    }
+
+    public static String getDiagnosticSummary() {
+        if (!isLiteMinerLoaded()) {
+            return "not loaded";
+        }
+        initServerReflection();
+        initClientReflection();
+        String walkersAcc = walkersField != null ? "WALKERS" : (shapesByIndexMethod != null ? "LiteminerShapes" : "none");
+        String cliAcc = isVeinMiningMethod != null ? "isVeinMining()" : (clientKeyField != null ? "KEY_MAPPING" : "MISSING");
+        String status = (serverBridgeReady && clientBridgeReady) ? "OK" : "FALLBACK";
+        return status + " (server=" + (serverBridgeReady ? "OK" : "MISSING") + ", shapes=" + walkersAcc + ", client=" + cliAcc + ")";
     }
 }

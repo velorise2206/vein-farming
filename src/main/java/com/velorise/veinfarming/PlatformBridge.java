@@ -810,7 +810,9 @@ public final class PlatformBridge {
 //import net.minecraft.world.item.Items;
 //import net.minecraft.world.level.Level;
 //import net.minecraft.world.level.block.Blocks;
+////? if <26.4 {
 //import net.minecraft.world.level.block.SoundType;
+////?}
 //import net.minecraft.world.level.block.state.BlockState;
 //import net.minecraft.world.level.material.Fluids;
 //import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -837,7 +839,11 @@ public final class PlatformBridge {
 //            if (fluidHandler != null) {
 //                for (int i = 0; i < fluidHandler.getTanks(); i++) {
 //                    var fluidStack = fluidHandler.getFluidInTank(i);
+//                    //? if >=26.4 {
+//                    //if (!fluidStack.isEmpty() && fluidStack.getFluid() == Fluids.WATER && fluidStack.getAmount() >= 1000) {
+//                    //?} else {
 //                    if (!fluidStack.isEmpty() && fluidStack.getFluid().isSame(Fluids.WATER) && fluidStack.getAmount() >= 1000) {
+//                    //?}
 //                        return true;
 //                    }
 //                }
@@ -857,7 +863,11 @@ public final class PlatformBridge {
 //            if (fluidHandler != null) {
 //                for (int t = 0; t < fluidHandler.getTanks(); t++) {
 //                    var fluid = fluidHandler.getFluidInTank(t);
+//                    //? if >=26.4 {
+//                    //if (!fluid.isEmpty() && fluid.getFluid() == Fluids.WATER) {
+//                    //?} else {
 //                    if (!fluid.isEmpty() && fluid.getFluid().isSame(Fluids.WATER)) {
+//                    //?}
 //                        count += fluid.getAmount() / 1000;
 //                    }
 //                }
@@ -914,12 +924,14 @@ public final class PlatformBridge {
 //        return BoneMealItem.applyBonemeal(stack, level, pos, player);
 //    }
 //
+//    //? if <26.4 {
 //    public static SoundType getSoundType(BlockState state, Level level, BlockPos pos, Entity entity) {
 //        if (level != null && pos != null) {
 //            return state.getSoundType(level, pos, entity);
 //        }
 //        return state.getSoundType();
 //    }
+//    //?}
 //}
 //?} else {
 //package com.velorise.veinfarming;

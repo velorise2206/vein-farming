@@ -60,6 +60,7 @@ public class VeinFarmingMod implements ModInitializer {
                 ModAdvancements.class,
                 LiteMinerCompat.class,
                 FTBUltimineCompat.class,
+                ExternalVeinCompat.class,
                 FarmingEventHandler.class
         };
         for (Class<?> clazz : classes) {
@@ -227,6 +228,7 @@ public class VeinFarmingMod implements ModInitializer {
 //                ModAdvancements.class,
 //                LiteMinerCompat.class,
 //                FTBUltimineCompat.class,
+//                ExternalVeinCompat.class,
 //                FarmingEventHandler.class
 //        };
 //        for (Class<?> clazz : classes) {
@@ -389,6 +391,7 @@ public class VeinFarmingMod implements ModInitializer {
 //                ModAdvancements.class,
 //                LiteMinerCompat.class,
 //                FTBUltimineCompat.class,
+//                ExternalVeinCompat.class,
 //                FarmingEventHandler.class
 //        };
 //        for (Class<?> clazz : classes) {
@@ -486,6 +489,7 @@ public class VeinFarmingMod implements ModInitializer {
 //                ModAdvancements.class,
 //                LiteMinerCompat.class,
 //                FTBUltimineCompat.class,
+//                ExternalVeinCompat.class,
 //                FarmingEventHandler.class
 //        };
 //        for (Class<?> clazz : classes) {

@@ -61,6 +61,7 @@ jobs:
           - { target: "26.1-forge", java: "25", jdk8: true }
           - { target: "26.2-forge", java: "25", jdk8: true }
           - { target: "26.3-forge", java: "25", jdk8: true }
+          - { target: "26.4-forge", java: "25", jdk8: true }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

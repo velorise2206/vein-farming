@@ -28,8 +28,8 @@ public class FarmingEventHandler {
     private static final java.util.Map<java.util.UUID, Long> LAST_RIGHT_CLICK_TICK = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
-     * Checks chunk loaded state, vanilla spawn protection, and mod claim protection (FTB Chunks, Flan, OPAC, etc.)
-     * by invoking PlayerBlockBreakEvents.BEFORE with re-entrancy guard enabled.
+     * Checks chunk loaded state, vanilla spawn protection, world border, and build permission
+     * without firing synthetic break events (which would trigger external vein-mining mods).
      */
     public static boolean canModifyBlock(Player player, Level level, BlockPos pos) {
         if (player == null || level == null || pos == null) {
@@ -41,14 +41,10 @@ public class FarmingEventHandler {
         if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
             return true;
         }
-        boolean prev = IS_HANDLING_BREAK.get();
-        IS_HANDLING_BREAK.set(true);
-        try {
-            return net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.invoker()
-                    .beforeBlockBreak(level, serverPlayer, pos, level.getBlockState(pos), level.getBlockEntity(pos));
-        } finally {
-            IS_HANDLING_BREAK.set(prev);
-        }
+        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+        return serverPlayer.mayBuild();
     }
 
 
@@ -359,8 +355,8 @@ public class FarmingEventHandler {
 //    private static final java.util.Map<java.util.UUID, Long> LAST_RIGHT_CLICK_TICK = new java.util.concurrent.ConcurrentHashMap<>();
 //
 //    /**
-//     * Checks chunk loaded state, vanilla spawn protection, and mod claim protection (FTB Chunks, Flan, OPAC, etc.)
-//     * by invoking PlayerBlockBreakEvents.BEFORE with re-entrancy guard enabled.
+//     * Checks chunk loaded state, vanilla spawn protection, world border, and build permission
+//     * without firing synthetic break events (which would trigger external vein-mining mods).
 //     */
 //    public static boolean canModifyBlock(Player player, Level level, BlockPos pos) {
 //        if (player == null || level == null || pos == null) {
@@ -372,14 +368,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            return net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.invoker()
-//                    .beforeBlockBreak(level, serverPlayer, pos, level.getBlockState(pos), level.getBlockEntity(pos));
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //
@@ -708,14 +700,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            BreakBlockEvent checkEvent = new BreakBlockEvent(level, pos, level.getBlockState(pos), serverPlayer);
-//            return !net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(checkEvent).isCanceled();
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //
@@ -1123,14 +1111,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            BreakBlockEvent checkEvent = new BreakBlockEvent(level, pos, level.getBlockState(pos), serverPlayer);
-//            return !net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(checkEvent).isCanceled();
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //
@@ -1539,14 +1523,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            BlockEvent.BreakEvent checkEvent = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), serverPlayer);
-//            return !net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(checkEvent).isCanceled();
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //
@@ -1953,14 +1933,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            BlockEvent.BreakEvent checkEvent = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), serverPlayer, net.minecraftforge.common.util.Result.DEFAULT);
-//            return !BlockEvent.BreakEvent.BUS.post(checkEvent);
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //
@@ -2361,14 +2337,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            BlockEvent.BreakEvent checkEvent = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), serverPlayer, net.minecraftforge.common.util.Result.DEFAULT);
-//            return !BlockEvent.BreakEvent.BUS.post(checkEvent);
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //
@@ -2771,14 +2743,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            BlockEvent.BreakEvent checkEvent = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), serverPlayer);
-//            return !net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(checkEvent);
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //
@@ -3188,14 +3156,10 @@ public class FarmingEventHandler {
 //        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
 //            return true;
 //        }
-//        boolean prev = IS_HANDLING_BREAK.get();
-//        IS_HANDLING_BREAK.set(true);
-//        try {
-//            BlockEvent.BreakEvent checkEvent = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), serverPlayer);
-//            return !net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(checkEvent);
-//        } finally {
-//            IS_HANDLING_BREAK.set(prev);
-//        }
+//        // Do NOT post synthetic BreakEvent / PlayerBlockBreakEvents.BEFORE here:
+//        // vein-mining mods (FTB Ultimine, Ore Excavation, OneKeyMiner, Diggus Maximus, Vein Mining)
+//        // listen to block-break events and would immediately excavate 64 blocks underneath while their key is held.
+//        return serverPlayer.mayBuild();
 //    }
 //
 //

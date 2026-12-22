@@ -8,41 +8,44 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-v2.2.0-brightgreen.svg" alt="Release" />
+  <img src="https://img.shields.io/badge/Release-v2.2.1-brightgreen.svg" alt="Release" />
   <img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%201.21.11%20%7C%2026.x-blue.svg" alt="Minecraft Versions" />
   <img src="https://img.shields.io/badge/Loaders-NeoForge%20%7C%20Fabric%20%7C%20Forge-orange.svg" alt="Mod Loaders" />
 </p>
 
-The ultimate universal AOE farming mod for **1.20.1** (Forge & Fabric), **1.21.1** (Forge, NeoForge & Fabric), **1.21.11** (Forge, NeoForge & Fabric), **26.1.2** (Forge, NeoForge & Fabric), **26.2** (Forge, NeoForge & Fabric), and **26.3** (Forge, NeoForge & Fabric).
-Built as a seamless companion for **[LiteMiner](https://modrinth.com/mod/liteminer)** and **[FTB Ultimine](https://modrinth.com/mod/ftb-ultimine)**, with full **Standalone Mode** support featuring its own client-side in-world highlight outline preview!
+The ultimate universal AOE farming mod for **1.20.1** (Forge & Fabric), **1.21.1** (Forge, NeoForge & Fabric), **1.21.11** (Forge, NeoForge & Fabric), **26.1.2**, **26.2**, **26.3**, and **26.4** (Forge, NeoForge & Fabric).
+Built as a seamless companion for **[LiteMiner](https://modrinth.com/mod/liteminer)**, **[FTB Ultimine](https://modrinth.com/mod/ftb-ultimine)**, and popular vein-mining mods (**Ore Excavation**, **Vein Mining**, **VeinMiner Hotkey**, **Diggus Maximus**, **OneKeyMiner**), with full **Standalone Mode** support featuring its own client-side in-world highlight outline preview!
 
 Brings **Area Tilling**, **Smart Water Bucket Irrigation (2-Pass Hybrid Grid)**, **Smart Mass Planting with Spatial Geometry**, **AOE Bone Meal**, **Bedrock-Style Flower Propagation**, **Root-Preserving Column Crop Harvesting**, **Stem-Protected Fruit Harvesting**, **Mass Destruction Mode with Drop Aggregation**, **Batch Composting**, **Custom Advancements**, and **Auto-Replanting** to Minecraft!
 
 ---
 
-## 📦 Multi-Loader Project Architecture
+## 📦 Multi-Loader Project Architecture (Stonecutter)
 
-This repository contains all 17 official editions of Vein Farming across 6 Minecraft versions:
+This repository uses **Stonecutter** to build all **20 official targets** across **7 Minecraft versions** from a unified codebase:
 
-| Subfolder | Minecraft Version | Mod Loader | Java | Status | Release Artifact |
+| Stonecutter Target | Minecraft Version | Mod Loader | Java | Status | Release Artifact |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| [`1.20.1/forge/`](1.20.1/forge/) | **1.20.1** | Forge 47.3.0+ | Java 17 | Stable Release | `vein_farming-1.20.1-forge-2.2.0.jar` |
-| [`1.20.1/fabric/`](1.20.1/fabric/) | **1.20.1** | Fabric Loader 0.16.9+ | Java 17 | Stable Release | `vein_farming-1.20.1-fabric-2.2.0.jar` |
-| [`1.21.1/forge/`](1.21.1/forge/) | **1.21.1** | Forge 52.1.20+ | Java 21 | Stable Release | `vein_farming-1.21.1-forge-2.2.0.jar` |
-| [`1.21.1/neoforge/`](1.21.1/neoforge/) | **1.21.1** | NeoForge 21.1.65+ | Java 21 | Stable Release | `vein_farming-1.21.1-neoforge-2.2.0.jar` |
-| [`1.21.1/fabric/`](1.21.1/fabric/) | **1.21.1** | Fabric Loader 0.16.9+ | Java 21 | Stable Release | `vein_farming-fabric-1.21.1-2.2.0.jar` |
-| [`1.21.11/forge/`](1.21.11/forge/) | **1.21.11** | Forge 61.2.4+ | Java 21 | Stable Release | `vein_farming-1.21.11-forge-2.2.0.jar` |
-| [`1.21.11/neoforge/`](1.21.11/neoforge/) | **1.21.11** | NeoForge 21.11.45+ | Java 21 | Stable Release | `vein_farming-1.21.11-neoforge-2.2.0.jar` |
-| [`1.21.11/fabric/`](1.21.11/fabric/) | **1.21.11** | Fabric Loader 0.17.3+ | Java 21 | Stable Release | `vein_farming-fabric-1.21.11-2.2.0.jar` |
-| [`26.1/forge/`](26.1/forge/) | **26.1.2** | Forge 64.1.6+ | Java 25 | Snapshot / Pre | `vein_farming-26.1.2-forge-2.2.0.jar` |
-| [`26.1/neoforge/`](26.1/neoforge/) | **26.1.2** | NeoForge 26.1.2+ | Java 25 | Snapshot / Pre | `vein_farming-26.1.2-neoforge-2.2.0.jar` |
-| [`26.1/fabric/`](26.1/fabric/) | **26.1.2** | Fabric Loader 0.17.3+ | Java 25 | Snapshot / Pre | `vein_farming-26.1.2-fabric-2.2.0.jar` |
-| [`26.2/forge/`](26.2/forge/) | **26.2** | Forge 65.1.6+ | Java 25 | Snapshot / Pre | `vein_farming-26.2-forge-2.2.0.jar` |
-| [`26.2/neoforge/`](26.2/neoforge/) | **26.2** | NeoForge 26.2+ | Java 25 | Snapshot / Pre | `vein_farming-26.2-neoforge-2.2.0.jar` |
-| [`26.2/fabric/`](26.2/fabric/) | **26.2** | Fabric Loader 0.17.3+ | Java 25 | Snapshot / Pre | `vein_farming-26.2-fabric-2.2.0.jar` |
-| [`26.3/forge/`](26.3/forge/) | **26.3** | Forge 66.1.9+ | Java 25 | Snapshot / Pre | `vein_farming-26.3-forge-2.2.0.jar` |
-| [`26.3/neoforge/`](26.3/neoforge/) | **26.3** | NeoForge 26.3+ | Java 25 | Snapshot / Pre | `vein_farming-26.3-neoforge-2.2.0.jar` |
-| [`26.3/fabric/`](26.3/fabric/) | **26.3** | Fabric Loader 0.17.3+ | Java 25 | Snapshot / Pre | `vein_farming-26.3-fabric-2.2.0.jar` |
+| `1.20.1-forge` | **1.20.1** | Forge 47.3.0+ | Java 17 | Stable Release | `vein_farming-2.2.1+forge-1.20.1.jar` |
+| `1.20.1` | **1.20.1** | Fabric / Quilt | Java 17 | Stable Release | `vein_farming-2.2.1+fabric-1.20.1.jar` |
+| `1.21.1-forge` | **1.21.1** | Forge 52.1.20+ | Java 21 | Stable Release | `vein_farming-2.2.1+forge-1.21.1.jar` |
+| `1.21.1-neoforge` | **1.21.1** | NeoForge 21.1.65+ | Java 21 | Stable Release | `vein_farming-2.2.1+neoforge-1.21.1.jar` |
+| `1.21.1` | **1.21.1** | Fabric / Quilt | Java 21 | Stable Release | `vein_farming-2.2.1+fabric-1.21.1.jar` |
+| `1.21.11-forge` | **1.21.11** | Forge 61.2.4+ | Java 21 | Stable Release | `vein_farming-2.2.1+forge-1.21.11.jar` |
+| `1.21.11-neoforge` | **1.21.11** | NeoForge 21.11.45+ | Java 21 | Stable Release | `vein_farming-2.2.1+neoforge-1.21.11.jar` |
+| `1.21.11` | **1.21.11** | Fabric / Quilt | Java 21 | Stable Release | `vein_farming-2.2.1+fabric-1.21.11.jar` |
+| `26.1-forge` | **26.1.2** | Forge 64.1.6+ | Java 25 | Stable Release | `vein_farming-2.2.1+forge-26.1.2.jar` |
+| `26.1-neoforge` | **26.1.2** | NeoForge 26.1.2+ | Java 25 | Stable Release | `vein_farming-2.2.1+neoforge-26.1.2.jar` |
+| `26.1` | **26.1.2** | Fabric / Quilt | Java 25 | Stable Release | `vein_farming-2.2.1+fabric-26.1.2.jar` |
+| `26.2-forge` | **26.2** | Forge 65.1.6+ | Java 25 | Stable Release | `vein_farming-2.2.1+forge-26.2.jar` |
+| `26.2-neoforge` | **26.2** | NeoForge 26.2+ | Java 25 | Stable Release | `vein_farming-2.2.1+neoforge-26.2.jar` |
+| `26.2` | **26.2** | Fabric / Quilt | Java 25 | Stable Release | `vein_farming-2.2.1+fabric-26.2.jar` |
+| `26.3-forge` | **26.3** | Forge 66.1.9+ | Java 25 | Stable Release | `vein_farming-2.2.1+forge-26.3.jar` |
+| `26.3-neoforge` | **26.3** | NeoForge 26.3+ | Java 25 | Stable Release | `vein_farming-2.2.1+neoforge-26.3.jar` |
+| `26.3` | **26.3** | Fabric / Quilt | Java 25 | Stable Release | `vein_farming-2.2.1+fabric-26.3.jar` |
+| `26.4-forge` | **26.4** | Forge | Java 25 | Stable Release | `vein_farming-2.2.1+forge-26.4.jar` |
+| `26.4-neoforge` | **26.4** | NeoForge 26.4+ | Java 25 | Stable Release | `vein_farming-2.2.1+neoforge-26.4.jar` |
+| `26.4` | **26.4** | Fabric / Quilt | Java 25 | Stable Release | `vein_farming-2.2.1+fabric-26.4.jar` |
 
 ---
 
@@ -51,21 +54,24 @@ This repository contains all 17 official editions of Vein Farming across 6 Minec
 Vein Farming adapts dynamically to your mod setup:
 
 ### 🔑 Activation Priority
-1. **With [FTB Ultimine](https://modrinth.com/mod/ftb-ultimine) installed:**
-   - Mass actions trigger strictly via **FTB Ultimine's activation key** (default: `~` / `Grave Accent` or whatever key you configured in FTB Ultimine).
-   - Uses FTB Ultimine's selected shape and block limits.
-2. **With [LiteMiner](https://modrinth.com/mod/liteminer) installed:**
-   - Mass actions trigger strictly via **LiteMiner's activation key** (default: `~` / `Grave Accent` or whatever key you configured in LiteMiner).
-   - Uses LiteMiner's selected pattern and shape limits.
-3. **Standalone Mode (neither FTB Ultimine nor LiteMiner installed):**
-   - Mass actions trigger by default simply by holding **Sneak (`Shift`)**!
-   - You can also customize a dedicated trigger key in **Options -> Controls -> Key Binds -> Vein Farming** (`Farming Veinmine / Mass Action`).
+1. **With [FTB Ultimine](https://modrinth.com/mod/ftb-ultimine) installed (1.20.1 – 26.x):**
+   - Triggers via **FTB Ultimine's activation key** (default: ``~`` / `Grave Accent`, or your rebound key).
+   - Syncs directly with FTB Ultimine's selected shape, block limit, tool-break safety, and hunger exhaustion.
+2. **With [LiteMiner](https://modrinth.com/mod/liteminer) installed (including 4.10.0+):**
+   - Triggers via **LiteMiner's activation key** (default: ``~`` / `Grave Accent`, or your rebound key).
+   - Syncs directly with LiteMiner's selected pattern and block limits.
+3. **With Other Keybind-Based Vein-Mining Mods (Automatic Keybind Bridge):**
+   - Automatically detects and shares the bound activation key of **Ore Excavation**, **Vein Mining**, **VeinMiner Hotkey**, **Diggus Maximus (Reborn)**, and **OneKeyMiner** (default: ``~`` / `Grave Accent`, or any custom key you bind in Controls).
+   - If the external mod's keybind is left *Unbound* (or if you use a server-side/no-keybind vein miner), Vein Farming automatically falls back to **Standalone Mode (`Left Shift`)**.
+4. **Standalone Mode & Hard Fallback:**
+   - Triggers by holding **Sneak (`Left Shift`)** or your custom key in **Options -> Controls -> Key Binds -> Vein Farming** (`Farming Veinmine / Mass Action`).
+   - Always acts as a safety fallback if a companion mod's bridge is unavailable, ensuring Vein Farming never stops working.
 
 ### ⌨️ Keybindings
 
 | Keybind | Default Key | Applicable Setup | Description |
 | :--- | :--- | :--- | :--- |
-| **Farming Veinmine / Mass Action** | `Left Shift` | **Standalone Only** | Trigger key for mass actions when neither LiteMiner nor FTB Ultimine is present. *(Holding vanilla `Sneak/Shift` also works).* |
+| **Farming Veinmine / Mass Action** | `Left Shift` | **Standalone / Fallback** | Trigger key for mass actions when no companion vein-miner keybind is active (or as a fallback if a companion keybind is unbound). *(Holding vanilla `Sneak/Shift` also works).* |
 | **Toggle Smart Planting** | *Unbound* (None) | **All Modes** | Instantly toggle between **Smart Planting** (spatial algorithms active) and **Uniform Carpet Planting** (plants all viable soils without spacing/layout filters). Displays an action bar message and immediately updates the client preview! |
 
 ---
@@ -241,6 +247,8 @@ The codebase follows a decoupled, high-performance modular architecture:
 | **`TillingAndFertilizingManager.java`** | Mass hoe tilling, smart water bucket irrigation placement, AOE bone meal fertilizing, and batch composting.                                                                                   |
 | **`FarmingManager.java`**               | High-level facade delegating to the domain managers while preserving 100% backward compatibility for external callers.                                                                        |
 | **`ModAdvancements.java`**              | Custom advancement criteria trigger and dispatching.                                                                                                                                          |
+| **`FTBUltimineCompat.java` / `LiteMinerCompat.java`** | Dual-API reflection bridges syncing shapes, limits, exhaustion, and keybinds across legacy and modern FTB Ultimine / LiteMiner builds. |
+| **`ExternalVeinCompat.java` / `ExternalVeinKeyClient.java`** | Lightweight keybind bridge for Ore Excavation, Vein Mining, VeinMiner Hotkey, Diggus Maximus, and OneKeyMiner, plus one-shot client compat diagnostics. |
 
 ---
 
@@ -327,7 +335,7 @@ The configuration is saved automatically at `.minecraft/config/vein_farming-comm
 ## 🛠️ Build & Dev Instructions
 
 ### 1. Build All Loaders in One Step
-Run the master PowerShell build script to automatically compile all 11 loaders and copy release JARs to `../mods/vein_farming/`:
+Run the master PowerShell build script to automatically compile all 20 Stonecutter targets and copy release JARs to `../mods/vein_farming/`:
 
 ```powershell
 .\build-all.ps1
@@ -340,7 +348,7 @@ Launch the interactive launcher menu from the repository root:
 ```cmd
 run.bat
 ```
-Supports launching all 11 loaders and versions directly from an interactive command-line menu.
+Supports launching all 20 Stonecutter targets directly from an interactive command-line menu.
 
 ---
 

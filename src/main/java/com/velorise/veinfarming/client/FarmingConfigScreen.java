@@ -401,6 +401,13 @@ public class FarmingConfigScreen extends Screen {
             return 310;
         }
 
+        //? if <1.21.1 {
+        //@Override
+        //protected int getScrollbarPosition() {
+        //    return this.width / 2 + 160;
+        //}
+        //?}
+
         public static class ConfigEntry extends ContainerObjectSelectionList.Entry<ConfigEntry> {
             private final AbstractWidget widget;
 

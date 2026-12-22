@@ -4,6 +4,18 @@ All notable changes to **Vein Farming** are documented in this file.
 
 ---
 
+## [2.2.1] — Vein-Miner Compatibility Overhaul & Bug Fixes
+
+- **FTB Ultimine 1.20.1 & Multi-Version Fix:** Added dual-API reflection support for both legacy (`FTBUltimine.instance` / `FTBUltimineClient.keyBinding` on 1.20.1) and modern (`getInstance()` / `keyBindUltimine` on 1.21.1+ and 26.x) FTB Ultimine builds, fixing activation failures on 1.20.1 Forge and Fabric.
+- **LiteMiner 4.10.0+ Compatibility:** Added reflection fallback for `LiteminerShapes.byIndex(int)` alongside legacy `Liteminer.WALKERS` for Minecraft 26.4+ releases.
+- **Expanded Vein-Miner Keybind Bridge:** Added automatic keybind sharing for **Ore Excavation**, **Vein Mining**, **VeinMiner Hotkey**, **Diggus Maximus (Reborn)**, and **OneKeyMiner** (with server-side hold-state sync for OneKeyMiner).
+- **Hard Left Shift Fallback:** Automatically falls back to Vein Farming's activation key (`Left Shift` / Sneak) whenever a companion mod's reflection bridge fails or its keybind is unbound, preventing activation lockouts.
+- **Fixed Accidental Soil Excavation with Vein Miners:** Removed synthetic `BreakEvent` / `PlayerBlockBreakEvents.BEFORE` posts from `canModifyBlock()`, preventing FTB Ultimine and other break-event vein-mining mods from excavating underlying grass/dirt blocks during mass tilling, foliage clearing, or harvesting.
+- **Fixed 1.20.1 Config Screen Scrollbar:** Overrode `getScrollbarPosition()` on `<1.21.1` so the scrollbar renders cleanly outside the 310px widgets instead of overlapping them.
+- **Client Compat Diagnostics:** Logs a one-shot `[Vein Farming] Compat Check:` summary on world join showing detected companion mods and the active activation mode.
+
+---
+
 ## [2.2.0] — Minecraft 26.x Ports & Visual Overhaul
 
 - **Full Multi-Loader & 26.x Ports:** Added full support for Forge, NeoForge, and Fabric across 1.21.1, 1.21.11, 26.1.2, 26.2, and 26.3 alongside 1.20.1 (17 ports total).
